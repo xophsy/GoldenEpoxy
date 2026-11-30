@@ -219,7 +219,7 @@ export default function ContactForm({ initial }: { initial?: { style?: string; m
   }
 
   return (
-    <div className="mt-8">
+    <div className="mt-8" data-ge-form="estimate">
       {/* Progress bar */}
       <div className="mb-8">
         <div className="flex items-center justify-between mb-3">

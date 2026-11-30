@@ -43,7 +43,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
   },
   {
     title: "Cookies and tracking",
-    body: <p>This website doesn&apos;t use advertising or analytics cookies. Like most websites, our host keeps standard server logs, such as IP address and browser type, to keep the site running and secure.</p>,
+    body: <p>This website doesn&apos;t use advertising or analytics cookies. To improve the site, we count visits and taps on buttons like Call or Free Estimate. Those counts are anonymous: they don&apos;t include your name, contact details or IP address. Like most websites, our host keeps standard server logs, such as IP address and browser type, to keep the site running and secure.</p>,
   },
   {
     title: "How long we keep it",

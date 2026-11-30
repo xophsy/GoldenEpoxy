@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Space_Grotesk, Bodoni_Moda } from "next/font/google";
 import "./globals.css";
+import SiteEvents from "@/components/SiteEvents";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -35,7 +36,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geist.variable} ${spaceGrotesk.variable} ${bodoniModa.variable} antialiased`}>{children}</body>
+      <body className={`${geist.variable} ${spaceGrotesk.variable} ${bodoniModa.variable} antialiased`}>
+        {children}
+        <SiteEvents />
+      </body>
     </html>
   );
 }

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { leadEmail } from "@/data/siteContent";
+import { recordSiteEvent } from "@/lib/redis";
 
 export const runtime = "nodejs";
 
@@ -191,6 +192,9 @@ export async function POST(request: Request) {
     console.error("Lead notification failed", notificationError);
     return NextResponse.json({ error: "Email delivery failed" }, { status: 502 });
   }
+
+  // Anonymous count only (no lead details). Never blocks or fails the lead.
+  await recordSiteEvent("form_submit", request.headers.get("referer") ?? "/contact");
 
   const { error: confirmationError } = await resend.emails.send(
     {
